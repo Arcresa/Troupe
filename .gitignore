@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+.tmp
+*.log
+.env*
+
+# Built
+site/dist
+storybook-static
+.storybook/storybook.lock
+
+# Written by npm run docs:build
+site/api.json
+site/code.json

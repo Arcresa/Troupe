@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./styles/troupe-theme.css";
+@import "./styles/troupe.css";
+@import "@fontsource-variable/mona-sans";
+@import "@fontsource-variable/hubot-sans/wdth.css";
+@import "@fontsource-variable/geist-mono";
+
+/* Hubot Sans draws a capital I with bars and a zero with a stroke. In a heading those read as mistakes ("AI", "230"),
+   so these two characters come from Mona Sans, its sister. */
+@font-face { font-family: "Hubot Sans Variable"; font-style: normal; font-display: swap; font-weight: 200 900; font-stretch: 75% 125%; src: url("../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2") format("woff2-variations"); unicode-range: U+0030, U+0049; }
+
+@custom-variant dark (&:is(.dark *));
+@source "./**/*.{ts,tsx}";
+@source "../stories";
+@source "../site";
+
+@layer base {
+  * { @apply border-border outline-ring/60; }
+  body { @apply bg-background text-foreground antialiased; }
+}
