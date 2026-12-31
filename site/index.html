@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Troupe agent UI kit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Accessible React components for products with agents in them, built on Radix UI and delivered as a shadcn registry." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Troupe agent UI kit" />
+    <meta property="og:description" content="Accessible React components for products with agents in them, built on Radix UI and delivered as a shadcn registry." />
+    <meta property="og:url" content="https://arcresa.github.io/Troupe/" />
+    <meta property="og:image" content="https://arcresa.github.io/Troupe/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      body { margin: 0 }
+      ::view-transition-old(root) { animation: none }
+      ::view-transition-new(root) { animation: tp-resolve 260ms linear; mix-blend-mode: normal }
+    </style>
+    <script>
+      // The theme is there before the first picture: what was chosen, or else what the system wants.
+      (function () {
+        var root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)")
+        function apply() {
+          var chosen = null
+          try { chosen = localStorage.getItem("color-scheme") } catch (e) {}
+          var dark = chosen ? chosen === "dark" : system.matches
+          root.classList.toggle("dark", dark)
+          root.style.colorScheme = dark ? "dark" : "light"
+        }
+        apply()
+        system.addEventListener("change", apply)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

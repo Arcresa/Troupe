@@ -1,0 +1,16 @@
+import { Markdown, Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import pattern from "../docs/PATTERN.md?raw"
+import { AgentAvatar } from "@/components/troupe/agent-avatar"
+import { cast, states } from "./cast"
+
+<Meta title="Start here/The story" />
+
+# The story
+
+<Unstyled>
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBlock: 16 }}>
+    {states.map((s, i) => <AgentAvatar key={s} agent={cast[0]} state={s} size={76} />)}
+  </div>
+</Unstyled>
+
+<Markdown>{pattern}</Markdown>

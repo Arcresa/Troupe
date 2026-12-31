@@ -1,0 +1,89 @@
+/* The Troupe house theme: shadcn token names, so it swaps in and out like any other.
+   Black, white and concrete, near-square corners, and one redline colour for focus.
+   What colour there is belongs to an agent. */
+:root {
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #0e0e0d;
+  --card: #ffffff;
+  --card-foreground: #0e0e0d;
+  --popover: #ffffff;
+  --popover-foreground: #0e0e0d;
+  --primary: #0e0e0d;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e9e6;
+  --secondary-foreground: #0e0e0d;
+  --muted: #f3f3f1;
+  --muted-foreground: #5f5f59;
+  --accent: #e6e6e2;
+  --accent-foreground: #0e0e0d;
+  --destructive: #b0123a;
+  --destructive-foreground: #ffffff;
+  --border: #d9d9d4;
+  --input: #85857e;
+  --ring: #c8391a;
+  --success: #0b7549;
+  --warning: #8a5200;
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Hubot Sans Variable", var(--font-sans);
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+.dark {
+  --background: #0e0e0d;
+  --foreground: #f3f1ec;
+  --card: #191918;
+  --card-foreground: #f3f1ec;
+  --popover: #1c1c1b;
+  --popover-foreground: #f3f1ec;
+  --primary: #f3f1ec;
+  --primary-foreground: #0e0e0d;
+  --secondary: #282826;
+  --secondary-foreground: #f3f1ec;
+  --muted: #151514;
+  --muted-foreground: #a5a59d;
+  --accent: #2c2c2a;
+  --accent-foreground: #f3f1ec;
+  --destructive: #ff8fa3;
+  --destructive-foreground: #2b0510;
+  --border: #2f2f2c;
+  --input: #767670;
+  --ring: #ff7a5c;
+  --success: #74dcb0;
+  --warning: #f3c56e;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+/* Hubot Sans has a width axis. A little extra width gives headings their technical voice. */
+@layer base {
+  .font-heading { font-stretch: 106%; letter-spacing: -0.025em; }
+  /* The even-width figures of these typefaces have a stroke through the zero, which reads as crossed out: $300.00.
+     The ordinary figures of the text face are used instead, in headings too. With another typeface, drop this rule. */
+  .tabular-nums { font-variant-numeric: normal !important; }
+  .font-heading.tabular-nums, .font-heading .tabular-nums { font-family: var(--font-sans) !important; }
+}
