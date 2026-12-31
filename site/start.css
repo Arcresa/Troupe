@@ -1,0 +1,35 @@
+/* The home page's drawing: one real interface, lifted apart into its layers. Every element with data-lift stands one
+   storey above what it stands on, so the page's own nesting is what the drawing shows. */
+@property --ax-open { syntax: "<number>"; inherits: true; initial-value: 1; }
+.ax {
+  --ax-t: 0;
+  --ax-gap: 92px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  --ax-turn: calc((1 - var(--ax-t)) * var(--ax-open));
+  transform: translate(calc(var(--ax-turn) * var(--ax-x, 0px)), calc(var(--ax-turn) * var(--ax-y, 0px))) scale(calc(var(--ax-scale, 1) * (1 - var(--ax-turn) * var(--ax-shrink, 0.14)))) rotateX(calc(var(--ax-turn) * 56deg)) rotateZ(calc(var(--ax-turn) * -38deg));
+}
+.ax [data-lift] { transform-style: preserve-3d; }
+.ax :is(div, section, article, ul, ol, li, form, header, p, span, button):has([data-lift], [data-slot="agent-avatar"]) { transform-style: preserve-3d; }
+/* The upper layers land last. */
+.ax :is([data-lift], [data-slot="agent-avatar"], [data-slot="button"]) {
+  --ax-high: calc(var(--ax-gap) * var(--ax-up, 1) * var(--ax-open) * clamp(0, (1 - var(--ax-t)) * 1.5 - var(--ax-late, 0) * 0.12, 1));
+  transform: translateZ(var(--ax-high));
+}
+.ax [data-slot="agent-avatar"] { --ax-up: 2; --ax-late: 3; }
+.ax [data-states] [data-slot="agent-avatar"] { --ax-up: 3; }
+.ax [data-slot="button"] { --ax-up: 1; --ax-late: 2; }
+.ax [data-slot="item"] [data-slot="button"] { transform: none; }
+.ax [data-lift] [data-lift] { background: color-mix(in srgb, var(--background) calc(min(1, var(--ax-turn) * 8) * 100%), transparent); outline: 1px solid color-mix(in srgb, var(--input) calc(var(--ax-turn) * 100%), transparent); }
+/* What is lifted leaves its outline on the sheet below, as a removed part does in a drawing. */
+.ax [data-lift]::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--ax-turn) * 1.6);
+  border: 1px dashed var(--input); background: var(--input); mask: var(--tp-dots-1);
+  transform: translateZ(calc(var(--ax-high) * -0.99));
+}
+.ax [data-plane] { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--ax-turn) * 2.4 - 1.4); transform: translateZ(calc(var(--ax-gap) * var(--ax-turn) * var(--ax-n))); }
+.ax [data-post] { position: absolute; width: 1px; height: calc(var(--ax-gap) * 4 * var(--ax-turn)); background: repeating-linear-gradient(var(--input) 0 4px, transparent 4px 8px); transform-origin: 50% 0; transform: rotateX(90deg); pointer-events: none; opacity: var(--ax-turn); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .ax { animation: ax-open 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.45s backwards; }
+}
+@keyframes ax-open { from { --ax-open: 0; } to { --ax-open: 1; } }
