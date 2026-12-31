@@ -33,7 +33,6 @@ const QUESTIONS: [string, React.ReactNode][] = [
   ["Will it overwrite my components?", "No. Files go into their own troupe folders inside your components, lib and hooks folders. Your button stays your button."],
   ["Does it work with my theme?", "Yes. It uses shadcn's token names and is checked against the stock neutral theme in light and dark. It adds a few tokens of its own, such as quiet and alarm."],
   ["Can I use a short name instead?", <>Yes. Add <code className={mono}>{`"registries": { "@troupe": "${HOME}r/{name}.json" }`}</code> to components.json, and then <code className={mono}>npx shadcn@latest add @troupe/button</code> does the same.</>],
-  ["The command can't find the repository", <>A private repository needs an account that can read it. Run <code className={mono}>gh auth login</code> once, or set <code className={mono}>GH_TOKEN</code> where there is nobody to sign in.</>],
   ["How do I get a newer version?", <>Look at what changed with <code className={mono}>{`${adding("button").npm} --diff`}</code>, and take it with <code className={mono}>--overwrite</code>. To stay on one version, put its tag or commit after the name: <code className={mono}>{`${REPO}/button#v1.0.0`}</code>.</>],
   ["Does it need an animation library?", "No. Component motion is CSS, and avatars have a small engine of their own."],
   ["Does it support Arabic and Hebrew?", "Yes. Layouts, icons, sheets and arrow keys mirror. Code always runs left to right. Mona Sans has no Arabic letters, so add an Arabic font to your own stack."],

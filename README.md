@@ -41,9 +41,6 @@ npx shadcn@latest add Arcresa/Troupe/all          # everything
 
 Files go into `components/troupe`, `lib/troupe` and `hooks/troupe`, so your own components are never overwritten.
 
-> [!NOTE]
-> While this repository is private, the CLI needs an account that can read it. Run `gh auth login` once, or set `GH_TOKEN` in CI.
-
 <details>
 <summary><b>Use a short name instead</b></summary>
 
